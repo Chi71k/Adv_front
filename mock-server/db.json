@@ -1,0 +1,3125 @@
+{
+  "users": [
+    {
+      "id": "u1",
+      "email": "analyst@fraudshield.kz",
+      "password": "analyst123",
+      "name": "Aruzhan Analyst",
+      "role": "analyst",
+      "createdAt": "2026-09-01T09:00:00.000Z"
+    },
+    {
+      "id": "u2",
+      "email": "admin@fraudshield.kz",
+      "password": "admin123",
+      "name": "Daniyar Admin",
+      "role": "admin",
+      "createdAt": "2026-08-15T09:00:00.000Z"
+    },
+    {
+      "id": "u3",
+      "email": "second@fraudshield.kz",
+      "password": "analyst123",
+      "name": "Timur Analyst",
+      "role": "analyst",
+      "createdAt": "2026-10-10T09:00:00.000Z"
+    }
+  ],
+  "scans": [
+    {
+      "id": "scan_mxn1l0rsnb5x",
+      "url": "https://secure-account-check.example.info/login",
+      "host": "secure-account-check.example.info",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, secure, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-14T09:00:09.640Z"
+    },
+    {
+      "id": "scan_seed7",
+      "url": "https://secure-account-check.example.info/login",
+      "host": "secure-account-check.example.info",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, secure, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-14T07:58:18.544Z"
+    },
+    {
+      "id": "scan_seed23",
+      "url": "http://example-deals.top/sale",
+      "host": "example-deals.top",
+      "riskScore": 0.35,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.top)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-14T06:39:24.067Z"
+    },
+    {
+      "id": "scan_seed43",
+      "url": "https://login.portal.service.example.biz/verify",
+      "host": "login.portal.service.example.biz",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-13T22:43:49.876Z"
+    },
+    {
+      "id": "scan_seed1",
+      "url": "http://example-deals.top/sale",
+      "host": "example-deals.top",
+      "riskScore": 0.35,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.top)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-13T21:46:33.573Z"
+    },
+    {
+      "id": "scan_seed27",
+      "url": "http://example-deals.top/sale",
+      "host": "example-deals.top",
+      "riskScore": 0.35,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.top)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-13T16:57:33.193Z"
+    },
+    {
+      "id": "scan_seed44",
+      "url": "https://shop.example.com/catalog",
+      "host": "shop.example.com",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-13T05:55:13.689Z"
+    },
+    {
+      "id": "scan_seed0",
+      "url": "https://egov.kz/cms/ru",
+      "host": "egov.kz",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: egov",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (egov)",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-12T18:39:21.581Z"
+    },
+    {
+      "id": "scan_seed11",
+      "url": "https://secure-account-check.example.info/login",
+      "host": "secure-account-check.example.info",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, secure, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-12T14:03:37.391Z"
+    },
+    {
+      "id": "scan_seed21",
+      "url": "http://example-deals.top/sale",
+      "host": "example-deals.top",
+      "riskScore": 0.35,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.top)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-12T05:28:47.198Z"
+    },
+    {
+      "id": "scan_seed19",
+      "url": "https://secure-account-check.example.info/login",
+      "host": "secure-account-check.example.info",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, secure, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-12T03:03:19.908Z"
+    },
+    {
+      "id": "scan_seed5",
+      "url": "http://free-bonus.click/win",
+      "host": "free-bonus.click",
+      "riskScore": 0.55,
+      "label": "suspicious",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.click)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: bonus",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-11T19:18:31.292Z"
+    },
+    {
+      "id": "scan_seed14",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (google.com)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-11T11:35:58.268Z"
+    },
+    {
+      "id": "scan_seed13",
+      "url": "https://docs.example.org/guide",
+      "host": "docs.example.org",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-11T00:29:43.812Z"
+    },
+    {
+      "id": "scan_seed28",
+      "url": "https://secure-account-check.example.info/login",
+      "host": "secure-account-check.example.info",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, secure, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-10T18:16:01.373Z"
+    },
+    {
+      "id": "scan_seed18",
+      "url": "https://shop.example.com/catalog",
+      "host": "shop.example.com",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-10T18:00:44.856Z"
+    },
+    {
+      "id": "scan_seed37",
+      "url": "https://secure-account-check.example.info/login",
+      "host": "secure-account-check.example.info",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, secure, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-10T15:12:14.376Z"
+    },
+    {
+      "id": "scan_seed41",
+      "url": "https://login.portal.service.example.biz/verify",
+      "host": "login.portal.service.example.biz",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-10T14:34:37.653Z"
+    },
+    {
+      "id": "scan_seed17",
+      "url": "http://192.168.10.24/halyk/secure-login",
+      "host": "192.168.10.24",
+      "riskScore": 0.6,
+      "label": "suspicious",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": true,
+          "contribution": 0.25
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, secure, halyk",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-10T05:39:52.228Z"
+    },
+    {
+      "id": "scan_seed15",
+      "url": "https://university.example.edu/schedule",
+      "host": "university.example.edu",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-10T05:24:22.035Z"
+    },
+    {
+      "id": "scan_seed26",
+      "url": "https://kaspi.kz/shop",
+      "host": "kaspi.kz",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: kaspi",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (kaspi)",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-09T19:47:23.729Z"
+    },
+    {
+      "id": "scan_seed36",
+      "url": "https://login.portal.service.example.biz/verify",
+      "host": "login.portal.service.example.biz",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-09T17:01:43.783Z"
+    },
+    {
+      "id": "scan_seed12",
+      "url": "https://halyk-bonus-verify.xyz/account",
+      "host": "halyk-bonus-verify.xyz",
+      "riskScore": 0.85,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.xyz)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: verify, account, bonus, halyk",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (halyk)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-09T03:19:56.228Z"
+    },
+    {
+      "id": "scan_seed10",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (google.com)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-08T06:09:37.835Z"
+    },
+    {
+      "id": "scan_seed42",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (google.com)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-08T00:02:49.841Z"
+    },
+    {
+      "id": "scan_seed25",
+      "url": "https://egov.kz/cms/ru",
+      "host": "egov.kz",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: egov",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (egov)",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-07T12:19:39.591Z"
+    },
+    {
+      "id": "scan_seed45",
+      "url": "https://egov.kz/cms/ru",
+      "host": "egov.kz",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: egov",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (egov)",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-06T22:11:17.074Z"
+    },
+    {
+      "id": "scan_seed32",
+      "url": "https://egov.kz/cms/ru",
+      "host": "egov.kz",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: egov",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (egov)",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-06T20:27:27.701Z"
+    },
+    {
+      "id": "scan_seed31",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (google.com)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-06T10:18:51.593Z"
+    },
+    {
+      "id": "scan_seed39",
+      "url": "http://192.168.10.24/halyk/secure-login",
+      "host": "192.168.10.24",
+      "riskScore": 0.6,
+      "label": "suspicious",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": true,
+          "contribution": 0.25
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, secure, halyk",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-06T08:35:41.565Z"
+    },
+    {
+      "id": "scan_seed29",
+      "url": "http://free-bonus.click/win",
+      "host": "free-bonus.click",
+      "riskScore": 0.55,
+      "label": "suspicious",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.click)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: bonus",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-06T02:56:45.901Z"
+    },
+    {
+      "id": "scan_seed46",
+      "url": "http://kaspl.kz/login/verify-account",
+      "host": "kaspl.kz",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (kaspi.kz)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-05T23:50:15.734Z"
+    },
+    {
+      "id": "scan_seed34",
+      "url": "https://login.portal.service.example.biz/verify",
+      "host": "login.portal.service.example.biz",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-05T07:19:05.157Z"
+    },
+    {
+      "id": "scan_seed9",
+      "url": "https://login.portal.service.example.biz/verify",
+      "host": "login.portal.service.example.biz",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-04T15:26:16.706Z"
+    },
+    {
+      "id": "scan_seed33",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (google.com)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-04T12:55:28.248Z"
+    },
+    {
+      "id": "scan_seed40",
+      "url": "https://login.portal.service.example.biz/verify",
+      "host": "login.portal.service.example.biz",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-04T07:12:02.833Z"
+    },
+    {
+      "id": "scan_seed35",
+      "url": "https://secure-account-check.example.info/login",
+      "host": "secure-account-check.example.info",
+      "riskScore": 0.3,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": true,
+          "contribution": 0.1
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, secure, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-03T09:10:29.198Z"
+    },
+    {
+      "id": "scan_seed6",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (google.com)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-03T04:47:01.283Z"
+    },
+    {
+      "id": "scan_seed24",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (google.com)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-03T04:27:47.212Z"
+    },
+    {
+      "id": "scan_seed8",
+      "url": "http://paypa1.com@login-secure.top/verify",
+      "host": "login-secure.top",
+      "riskScore": 0.75,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.top)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify, secure",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-02T16:10:07.356Z"
+    },
+    {
+      "id": "scan_seed20",
+      "url": "https://egov-kz.online/secure/account-verify",
+      "host": "egov-kz.online",
+      "riskScore": 0.75,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.online)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: verify, secure, account, egov",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (egov)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-02T15:46:43.256Z"
+    },
+    {
+      "id": "scan_seed38",
+      "url": "https://docs.example.org/guide",
+      "host": "docs.example.org",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-02T14:57:23.532Z"
+    },
+    {
+      "id": "scan_seed3",
+      "url": "http://kaspl.kz/login/verify-account",
+      "host": "kaspl.kz",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (kaspi.kz)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u1",
+      "createdAt": "2026-12-01T18:11:43.688Z"
+    },
+    {
+      "id": "scan_seed16",
+      "url": "https://shop.example.com/catalog",
+      "host": "shop.example.com",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-01T13:10:23.165Z"
+    },
+    {
+      "id": "scan_seed47",
+      "url": "https://egov.kz/cms/ru",
+      "host": "egov.kz",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: egov",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (egov)",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-12-01T11:20:20.938Z"
+    },
+    {
+      "id": "scan_seed30",
+      "url": "http://example-deals.top/sale",
+      "host": "example-deals.top",
+      "riskScore": 0.35,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.top)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-12-01T02:51:38.689Z"
+    },
+    {
+      "id": "scan_seed22",
+      "url": "http://kaspl.kz/login/verify-account",
+      "host": "kaspl.kz",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify, account",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand (kaspi.kz)",
+          "triggered": true,
+          "contribution": 0.35
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-11-30T22:17:15.502Z"
+    },
+    {
+      "id": "scan_seed2",
+      "url": "http://paypa1.com@login-secure.top/verify",
+      "host": "login-secure.top",
+      "riskScore": 0.75,
+      "label": "fraudulent",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": true,
+          "contribution": 0.15
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD (.top)",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain: login, verify, secure",
+          "triggered": true,
+          "contribution": 0.2
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u2",
+      "createdAt": "2026-11-30T12:02:01.961Z"
+    },
+    {
+      "id": "scan_seed4",
+      "url": "https://news.example.net/today",
+      "host": "news.example.net",
+      "riskScore": 0,
+      "label": "safe",
+      "features": [
+        {
+          "key": "longUrl",
+          "label": "URL longer than 75 characters",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "noHttps",
+          "label": "No HTTPS",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "ipHost",
+          "label": "IP address instead of domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "atSymbol",
+          "label": "\"@\" symbol in URL",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "manyHyphensOrSubdomains",
+          "label": "Many hyphens or subdomains",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "suspiciousTld",
+          "label": "Suspicious TLD",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "keywords",
+          "label": "Sensitive keywords on non-official domain",
+          "triggered": false,
+          "contribution": 0
+        },
+        {
+          "key": "typosquatting",
+          "label": "Looks like a known brand",
+          "triggered": false,
+          "contribution": 0
+        }
+      ],
+      "userId": "u3",
+      "createdAt": "2026-11-30T10:19:17.086Z"
+    }
+  ],
+  "cases": [
+    {
+      "id": "case_mxn1l18omg46",
+      "createdAt": "2026-12-14T09:00:10.248Z",
+      "updatedAt": "2026-12-14T09:00:33.445Z",
+      "scanId": "scan_mxn1l0rsnb5x",
+      "url": "https://secure-account-check.example.info/login",
+      "host": "secure-account-check.example.info",
+      "riskScore": 0.3,
+      "label": "safe",
+      "status": "confirmed_fraud",
+      "assigneeId": "u2",
+      "comments": [
+        {
+          "id": "cmt_mxn1lj51abda",
+          "authorId": "u1",
+          "text": "zxc",
+          "createdAt": "2026-12-14T09:00:33.445Z"
+        }
+      ]
+    },
+    {
+      "id": "case_seed0",
+      "scanId": "scan_seed14",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "status": "confirmed_fraud",
+      "assigneeId": "u2",
+      "comments": [],
+      "createdAt": "2026-12-11T11:35:58.268Z",
+      "updatedAt": "2026-12-11T11:35:58.268Z"
+    },
+    {
+      "id": "case_seed1",
+      "scanId": "scan_seed12",
+      "url": "https://halyk-bonus-verify.xyz/account",
+      "host": "halyk-bonus-verify.xyz",
+      "riskScore": 0.85,
+      "label": "fraudulent",
+      "status": "in_review",
+      "assigneeId": null,
+      "comments": [],
+      "createdAt": "2026-12-09T03:19:56.228Z",
+      "updatedAt": "2026-12-09T03:19:56.228Z"
+    },
+    {
+      "id": "case_seed2",
+      "scanId": "scan_seed10",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "status": "new",
+      "assigneeId": null,
+      "comments": [],
+      "createdAt": "2026-12-08T06:09:37.835Z",
+      "updatedAt": "2026-12-08T06:09:37.835Z"
+    },
+    {
+      "id": "case_seed3",
+      "scanId": "scan_seed42",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "status": "in_review",
+      "assigneeId": "u3",
+      "comments": [],
+      "createdAt": "2026-12-08T00:02:49.841Z",
+      "updatedAt": "2026-12-08T00:02:49.841Z"
+    },
+    {
+      "id": "case_seed4",
+      "scanId": "scan_seed31",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "status": "confirmed_fraud",
+      "assigneeId": "u1",
+      "comments": [],
+      "createdAt": "2026-12-06T10:18:51.593Z",
+      "updatedAt": "2026-12-06T10:18:51.593Z"
+    },
+    {
+      "id": "case_seed5",
+      "scanId": "scan_seed46",
+      "url": "http://kaspl.kz/login/verify-account",
+      "host": "kaspl.kz",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "status": "confirmed_fraud",
+      "assigneeId": "u2",
+      "comments": [],
+      "createdAt": "2026-12-05T23:50:15.734Z",
+      "updatedAt": "2026-12-05T23:50:15.734Z"
+    },
+    {
+      "id": "case_seed6",
+      "scanId": "scan_seed33",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "status": "confirmed_fraud",
+      "assigneeId": "u3",
+      "comments": [],
+      "createdAt": "2026-12-04T12:55:28.248Z",
+      "updatedAt": "2026-12-04T12:55:28.248Z"
+    },
+    {
+      "id": "case_seed7",
+      "scanId": "scan_seed6",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "status": "confirmed_fraud",
+      "assigneeId": null,
+      "comments": [],
+      "createdAt": "2026-12-03T04:47:01.283Z",
+      "updatedAt": "2026-12-03T04:47:01.283Z"
+    },
+    {
+      "id": "case_seed8",
+      "scanId": "scan_seed24",
+      "url": "http://goog1e.com/account/login",
+      "host": "goog1e.com",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "status": "false_positive",
+      "assigneeId": "u3",
+      "comments": [],
+      "createdAt": "2026-12-03T04:27:47.212Z",
+      "updatedAt": "2026-12-03T04:27:47.212Z"
+    },
+    {
+      "id": "case_seed9",
+      "scanId": "scan_seed8",
+      "url": "http://paypa1.com@login-secure.top/verify",
+      "host": "login-secure.top",
+      "riskScore": 0.75,
+      "label": "fraudulent",
+      "status": "false_positive",
+      "assigneeId": null,
+      "comments": [],
+      "createdAt": "2026-12-02T16:10:07.356Z",
+      "updatedAt": "2026-12-02T16:10:07.356Z"
+    },
+    {
+      "id": "case_seed10",
+      "scanId": "scan_seed20",
+      "url": "https://egov-kz.online/secure/account-verify",
+      "host": "egov-kz.online",
+      "riskScore": 0.75,
+      "label": "fraudulent",
+      "status": "confirmed_fraud",
+      "assigneeId": "u3",
+      "comments": [],
+      "createdAt": "2026-12-02T15:46:43.256Z",
+      "updatedAt": "2026-12-02T15:46:43.256Z"
+    },
+    {
+      "id": "case_seed11",
+      "scanId": "scan_seed3",
+      "url": "http://kaspl.kz/login/verify-account",
+      "host": "kaspl.kz",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "status": "new",
+      "assigneeId": "u1",
+      "comments": [],
+      "createdAt": "2026-12-01T18:11:43.688Z",
+      "updatedAt": "2026-12-01T18:11:43.688Z"
+    },
+    {
+      "id": "case_seed12",
+      "scanId": "scan_seed22",
+      "url": "http://kaspl.kz/login/verify-account",
+      "host": "kaspl.kz",
+      "riskScore": 0.7,
+      "label": "fraudulent",
+      "status": "false_positive",
+      "assigneeId": null,
+      "comments": [],
+      "createdAt": "2026-11-30T22:17:15.502Z",
+      "updatedAt": "2026-11-30T22:17:15.502Z"
+    },
+    {
+      "id": "case_seed13",
+      "scanId": "scan_seed2",
+      "url": "http://paypa1.com@login-secure.top/verify",
+      "host": "login-secure.top",
+      "riskScore": 0.75,
+      "label": "fraudulent",
+      "status": "in_review",
+      "assigneeId": "u3",
+      "comments": [],
+      "createdAt": "2026-11-30T12:02:01.961Z",
+      "updatedAt": "2026-11-30T12:02:01.961Z"
+    }
+  ]
+}

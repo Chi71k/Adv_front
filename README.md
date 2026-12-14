@@ -1,0 +1,120 @@
+# FraudShield — Security Analyst Console
+
+FraudShield is the frontend (React SPA) of the master's thesis system **"Development of an intelligent
+system for detecting fraudulent web resources using machine learning"**. A security analyst checks
+URLs, reviews suspicious resources in a case queue and monitors detection statistics.
+
+> **Mock scoring heuristic.** In this assignment the ML model is replaced by a transparent heuristic
+> (`mock-server/scoring.js`). In the full system the `/api/scan` endpoint is served by the Python ML
+> service (thesis). The frontend does not change when the mock is replaced: only the server behind
+> `/api` does.
+
+Assignment 1 — _Design and Implementation of a Modular Frontend Application Architecture_ (AITU, LO1).
+
+## Tech stack
+
+| Area           | Choice                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| UI             | React 18, Vite 5, Tailwind CSS 3, own shared UI kit (no MUI/Ant)                                                         |
+| State          | Redux Toolkit 2 (`createSlice`, `createAsyncThunk`, `createSelector`, `createEntityAdapter`, `createListenerMiddleware`) |
+| UI preferences | React Context API (`ThemeContext`: theme + density)                                                                      |
+| Routing        | React Router 6 with `lazy()` feature pages                                                                               |
+| HTTP           | axios — one shared instance (`src/shared/api/httpClient.js`)                                                             |
+| Charts         | Recharts 2                                                                                                               |
+| Mock API       | Express 4 + `db.json` (CRUD + `POST /api/scan`)                                                                          |
+| Quality        | ESLint 9 (+ architecture boundaries), Prettier 3, Vitest 2 + React Testing Library                                       |
+
+Requirements: **Node.js 18+** and npm.
+
+## Getting started
+
+```bash
+npm install
+npm run dev:all      # mock API (http://localhost:4000) + SPA (http://localhost:5173)
+```
+
+| Script                            | What it does                                                   |
+| --------------------------------- | -------------------------------------------------------------- |
+| `npm run mock`                    | start the mock API only                                        |
+| `npm run mock:flaky`              | mock API where 30% of requests fail (error-state demo)         |
+| `npm run dev`                     | start the Vite dev server only (proxies `/api` to the mock)    |
+| `npm run dev:all`                 | both of the above via `concurrently`                           |
+| `npm run seed`                    | regenerate `mock-server/db.json` (3 users, 48 scans, 14 cases) |
+| `npm test`                        | run unit + integration tests (Vitest)                          |
+| `npm run lint`                    | ESLint incl. architecture boundary rules                       |
+| `npm run format` / `format:check` | Prettier                                                       |
+| `npm run build`                   | production build                                               |
+
+### Test accounts
+
+| Email                    | Password     | Role    |
+| ------------------------ | ------------ | ------- |
+| `analyst@fraudshield.kz` | `analyst123` | analyst |
+| `admin@fraudshield.kz`   | `admin123`   | admin   |
+| `second@fraudshield.kz`  | `analyst123` | analyst |
+
+### Demo URLs
+
+All risky domains below are **invented for the demo** (lookalikes of brands); do not open them.
+
+| Expected   | URL                                         | Score |
+| ---------- | ------------------------------------------- | ----- |
+| safe       | `https://kaspi.kz/shop`                     | 0.00  |
+| safe       | `https://docs.example.org/guide`            | 0.00  |
+| safe       | `https://shop.example.com/catalog`          | 0.00  |
+| suspicious | `http://free-bonus.click/win`               | 0.55  |
+| suspicious | `http://secure-login.example.top/verify`    | 0.55  |
+| suspicious | `http://192.168.10.24/halyk/secure-login`   | 0.60  |
+| fraudulent | `http://kaspl.kz/login/verify-account`      | 0.70  |
+| fraudulent | `http://paypa1.com@login-secure.top/verify` | 0.75  |
+| fraudulent | `https://halyk-bonus-verify.xyz/account`    | 0.85  |
+
+With the default threshold (0.70) every fraudulent URL creates a case and a notification
+automatically. Lower the threshold in **Settings** to 0.50 and suspicious URLs will create cases too.
+
+### Simulating loading and errors
+
+- Every mock response is delayed by **400–800 ms**, so loading states are always visible.
+- `npm run mock:flaky` makes 30% of requests fail (`MOCK_FAIL_RATE=0.3`; any value 0–1 works).
+- Any request with `?fail=1` fails, e.g. <http://localhost:4000/api/cases?fail=1>.
+- Every failed request shows the shared `ErrorState`; lists offer a **Retry** button.
+
+## Architecture in short
+
+Feature-based architecture with a composition root:
+
+```
+app/        composition root: store, DI of the API, listeners, router, layout
+features/   auth · scanner · cases · dashboard · notifications · settings
+shared/     UI kit, httpClient, hooks, ThemeContext, pure helpers
+```
+
+- Dependency direction **app → features → shared**, enforced by ESLint (`eslint.boundaries.js`).
+- Inside a feature: `components` (presenters) ← `containers` ← `hooks` / `model` ← `api`.
+- Outside code imports a feature **only through its `index.js`** (public API).
+- Features do not call each other. The key scenario _scan → auto-case → notification → dashboard_
+  is orchestrated by a listener in `src/app/listeners.js`.
+- **Dependency injection:** the HTTP client is created once (`src/app/api.js`) and passed to thunks via
+  `getDefaultMiddleware({ thunk: { extraArgument: { api } } })`; tests inject a fake API.
+- Redux holds domain state (scans, cases, notifications, risk threshold); Context holds UI-only
+  preferences (theme, density).
+
+Details and diagrams: [`docs/architecture.md`](docs/architecture.md) and
+[`docs/project-structure.md`](docs/project-structure.md).
+
+### Architecture rules
+
+1. Presenters (`components/`) get props and return JSX; no Redux, no API calls.
+2. A feature is imported only via `@/features/<name>` (no deep imports).
+3. Features do not import each other; cross-feature logic lives in `app/`. The two documented
+   read-only exceptions are `notifications → cases` (reacts to its actions) and
+   `dashboard → scanner, cases` (derives statistics from their selectors).
+4. `shared/` never imports `features/` or `app/`.
+5. Every async slice uses `status: 'idle' | 'loading' | 'succeeded' | 'failed'` and `error: string | null`.
+
+### Adding a new feature
+
+1. Create `src/features/<name>/` with `api/`, `model/`, `hooks/`, `containers/`, `components/`, `index.js`.
+2. Register its API factory in `src/app/api.js` and its reducer in `src/app/store.js`.
+3. Add its route in `src/app/router.jsx` and its name to `FEATURES` in `eslint.boundaries.js`.
+4. If it must react to another feature, add a listener in `src/app/listeners.js`.
