@@ -14,12 +14,19 @@
     "seed": "node mock-server/seed.js",
     "dev:all": "concurrently -n mock,web -c magenta,cyan \"npm:mock\" \"npm:dev\"",
     "build": "vite build",
+    "build:profile": "vite build --mode profile",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "perf": "node perf/measure-all.mjs",
+    "perf:runtime": "node perf/run-benchmarks.mjs",
+    "perf:lighthouse": "node perf/lighthouse.mjs",
+    "perf:bundle": "node perf/bundle-report.mjs",
+    "perf:compare": "node perf/compare.mjs",
+    "perf:serve": "node perf/preview-server.mjs"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.16.0",
@@ -50,8 +57,11 @@
     "express": "^4.22.3",
     "globals": "^17.15.0",
     "jsdom": "^25.0.1",
+    "lighthouse": "^13.9.1",
     "postcss": "^8.5.35",
     "prettier": "^3.10.3",
+    "puppeteer-core": "^26.3.0",
+    "rollup-plugin-visualizer": "^7.3.0",
     "tailwindcss": "^3.4.19",
     "vite": "^5.4.21",
     "vitest": "^2.1.9"

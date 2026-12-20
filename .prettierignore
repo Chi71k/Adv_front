@@ -2,3 +2,5 @@ dist
 node_modules
 mock-server/db.json
 package-lock.json
+dist-profile
+perf/results

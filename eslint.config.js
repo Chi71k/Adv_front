@@ -7,7 +7,7 @@ import prettier from 'eslint-config-prettier';
 import { boundaryConfigs } from './eslint.boundaries.js';
 
 export default [
-  { ignores: ['dist', 'coverage', 'node_modules'] },
+  { ignores: ['dist', 'dist-profile', 'coverage', 'node_modules', 'perf/results'] },
   js.configs.recommended,
   {
     rules: {
@@ -39,6 +39,12 @@ export default [
   {
     files: ['src/**/*.test.{js,jsx}', 'src/test/**'],
     languageOptions: { globals: { ...globals.node, ...globals.vitest } },
+  },
+  {
+    // Benchmark scripts run in Node, but the callbacks passed to page.evaluate() run in Chrome.
+    files: ['perf/**/*.mjs'],
+    languageOptions: { globals: { ...globals.node, ...globals.browser } },
+    rules: { 'no-console': 'off' },
   },
   {
     files: ['mock-server/**/*.js', '*.config.js'],

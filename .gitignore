@@ -26,3 +26,7 @@ desktop.ini
 docs/defense-notes.md
 docs/code-walkthrough.md
 docs/report-draft.md
+
+# Assignment 2: profiling build and Chrome traces
+dist-profile/
+perf/results/traces/
