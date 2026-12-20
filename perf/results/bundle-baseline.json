@@ -1,0 +1,17 @@
+{
+  "label": "baseline",
+  "chunks": 1,
+  "totalRawKB": 777.5,
+  "totalGzipKB": 231.9,
+  "initialRawKB": 777.5,
+  "initialGzipKB": 231.9,
+  "largestChunkKB": 777.5,
+  "files": [
+    {
+      "file": "index-CxNJQfFN.js",
+      "rawKB": 777.5,
+      "gzipKB": 231.9,
+      "initial": true
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "label": "optimized",
+  "chunks": 11,
+  "totalRawKB": 798.1,
+  "totalGzipKB": 244.9,
+  "initialRawKB": 328.3,
+  "initialGzipKB": 111.4,
+  "largestChunkKB": 372.5,
+  "files": [
+    {
+      "file": "BarChart-CHixirtC.js",
+      "rawKB": 372.5,
+      "gzipKB": 102.2,
+      "initial": false
+    },
+    {
+      "file": "index-ed8Z8tM5.js",
+      "rawKB": 328.3,
+      "gzipKB": 111.4,
+      "initial": true
+    },
+    {
+      "file": "DashboardPage-qXjjeHoF.js",
+      "rawKB": 48.8,
+      "gzipKB": 13.2,
+      "initial": false
+    },
+    {
+      "file": "RegistryPage-C5saDgGC.js",
+      "rawKB": 32,
+      "gzipKB": 11.3,
+      "initial": false
+    },
+    {
+      "file": "ScannerPage-vxqC5p5Q.js",
+      "rawKB": 5,
+      "gzipKB": 1.9,
+      "initial": false
+    },
+    {
+      "file": "CaseDetailsPage-DyiZWp28.js",
+      "rawKB": 4.2,
+      "gzipKB": 1.7,
+      "initial": false
+    },
+    {
+      "file": "CasesListPage-DmJdEmcS.js",
+      "rawKB": 3.2,
+      "gzipKB": 1.3,
+      "initial": false
+    },
+    {
+      "file": "SettingsPage-DtUI79wi.js",
+      "rawKB": 2.4,
+      "gzipKB": 1,
+      "initial": false
+    },
+    {
+      "file": "ProfileContainer-9MQj_teW.js",
+      "rawKB": 0.8,
+      "gzipKB": 0.4,
+      "initial": false
+    },
+    {
+      "file": "propTypes-Nur-dob_.js",
+      "rawKB": 0.7,
+      "gzipKB": 0.3,
+      "initial": false
+    },
+    {
+      "file": "useAsyncStatus-BaiuCONp.js",
+      "rawKB": 0.2,
+      "gzipKB": 0.2,
+      "initial": false
+    }
+  ]
+}

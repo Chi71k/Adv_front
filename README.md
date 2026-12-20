@@ -9,7 +9,12 @@ URLs, reviews suspicious resources in a case queue and monitors detection statis
 > service (thesis). The frontend does not change when the mock is replaced: only the server behind
 > `/api` does.
 
-Assignment 1 — _Design and Implementation of a Modular Frontend Application Architecture_ (AITU, LO1).
+- Assignment 1 — _Design and Implementation of a Modular Frontend Application Architecture_ (AITU, LO1).
+- **Assignment 2 — _Performance Profiling and Optimization of a Data-Intensive Frontend Application_
+  (AITU, LO3)**: the **URL Registry** page (5000 scanned URLs) was first written naively
+  (tag `v1-baseline`), profiled, and then optimized (tag `v2-optimized`).
+  See [Assignment 2: performance](#assignment-2-performance) and
+  [docs/performance-report.md](docs/performance-report.md).
 
 ## Tech stack
 
@@ -24,7 +29,8 @@ Assignment 1 — _Design and Implementation of a Modular Frontend Application Ar
 | Mock API       | Express 4 + `db.json` (CRUD + `POST /api/scan`)                                                                          |
 | Quality        | ESLint 9 (+ architecture boundaries), Prettier 3, Vitest 2 + React Testing Library                                       |
 
-Requirements: **Node.js 18+** and npm.
+Requirements: **Node.js 18+** and npm. The benchmark scripts (`perf/`) need **Node.js 22.19+**
+(Lighthouse 13) and Google Chrome (set `CHROME_PATH` if it is not in the default location).
 
 ## Getting started
 
@@ -44,6 +50,9 @@ npm run dev:all      # mock API (http://localhost:4000) + SPA (http://localhost:
 | `npm run lint`                    | ESLint incl. architecture boundary rules                       |
 | `npm run format` / `format:check` | Prettier                                                       |
 | `npm run build`                   | production build                                               |
+| `npm run build:profile`           | production build with React Profiler timings (`dist-profile/`) |
+| `npm run perf -- --label <name>`  | full measurement: bundle + Lighthouse + runtime scenarios      |
+| `npm run perf:compare`            | before/after table → `perf/results/comparison.md`              |
 
 ### Test accounts
 
@@ -78,6 +87,38 @@ automatically. Lower the threshold in **Settings** to 0.50 and suspicious URLs w
 - `npm run mock:flaky` makes 30% of requests fail (`MOCK_FAIL_RATE=0.3`; any value 0–1 works).
 - Any request with `?fail=1` fails, e.g. <http://localhost:4000/api/cases?fail=1>.
 - Every failed request shows the shared `ErrorState`; lists offer a **Retry** button.
+
+## Assignment 2: performance
+
+### Versions
+
+| Git ref                           | What it is                                                        |
+| --------------------------------- | ----------------------------------------------------------------- |
+| `v1-baseline` (branch `baseline`) | URL Registry written without optimizations (5000 rows in the DOM) |
+| `v2-optimized` (branch `main`)    | the same page after three optimization commits                    |
+
+```bash
+git log --oneline v1-baseline..v2-optimized   # the optimization commits
+```
+
+| Commit         | What it does                                                                            |
+| -------------- | --------------------------------------------------------------------------------------- |
+| rendering      | `React.memo` + `useCallback` + `useMemo`; the 1-second timer moved to its own component |
+| virtualization | `react-window`: only the visible rows are rendered                                      |
+| loading        | `React.lazy` + `<Suspense>` for pages: each page is a separate JS file                  |
+
+### Measurements
+
+`npm run perf -- --label <name>` builds the app and runs everything below; results go to `perf/results/`.
+
+| Tool                                                                                                                   | Script                    |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| React `<Profiler>` + headless Chrome (4x CPU slowdown): render time, re-render count, long tasks, click/keypress delay | `perf/run-benchmarks.mjs` |
+| Lighthouse for `/login` and `/registry`                                                                                | `perf/lighthouse.mjs`     |
+| Bundle size + treemap                                                                                                  | `perf/bundle-report.mjs`  |
+| Before/after table → `perf/results/comparison.md`                                                                      | `perf/compare.mjs`        |
+
+Each number is the median of 5 runs. Summary: [docs/performance-report.md](docs/performance-report.md).
 
 ## Architecture in short
 

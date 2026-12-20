@@ -1,0 +1,266 @@
+[
+  {
+    "group": "Bundle",
+    "metric": "Initial JS (raw)",
+    "unit": "KB",
+    "before": 777.5,
+    "after": 328.3,
+    "improvement": 57.77491961414791
+  },
+  {
+    "group": "Bundle",
+    "metric": "Initial JS (gzip)",
+    "unit": "KB",
+    "before": 231.9,
+    "after": 111.4,
+    "improvement": 51.962052608883134
+  },
+  {
+    "group": "Bundle",
+    "metric": "Number of JS chunks",
+    "unit": "",
+    "before": 1,
+    "after": 11,
+    "improvement": null
+  },
+  {
+    "group": "Lighthouse /login",
+    "metric": "Performance score",
+    "unit": "/100",
+    "before": 98,
+    "after": 99,
+    "improvement": 1.0204081632653061
+  },
+  {
+    "group": "Lighthouse /login",
+    "metric": "First Contentful Paint",
+    "unit": "ms",
+    "before": 751.6984,
+    "after": 751.3010999999999,
+    "improvement": 0.05285364449360097
+  },
+  {
+    "group": "Lighthouse /login",
+    "metric": "Largest Contentful Paint",
+    "unit": "ms",
+    "before": 751.6984,
+    "after": 751.3010999999999,
+    "improvement": 0.05285364449360097
+  },
+  {
+    "group": "Lighthouse /login",
+    "metric": "Total Blocking Time",
+    "unit": "ms",
+    "before": 83,
+    "after": 36,
+    "improvement": 56.62650602409639
+  },
+  {
+    "group": "Lighthouse /login",
+    "metric": "Transferred bytes",
+    "unit": "KB",
+    "before": 239.7412109375,
+    "after": 119.2470703125,
+    "improvement": 50.26008676347787
+  },
+  {
+    "group": "Lighthouse /registry",
+    "metric": "Performance score",
+    "unit": "/100",
+    "before": 37,
+    "after": 75,
+    "improvement": 102.7027027027027
+  },
+  {
+    "group": "Lighthouse /registry",
+    "metric": "Largest Contentful Paint",
+    "unit": "ms",
+    "before": 4957.2782,
+    "after": 3817.8808,
+    "improvement": 22.984334427710753
+  },
+  {
+    "group": "Lighthouse /registry",
+    "metric": "Total Blocking Time",
+    "unit": "ms",
+    "before": 78545.24059999999,
+    "after": 151.00000000000023,
+    "improvement": 99.80775410598207
+  },
+  {
+    "group": "Lighthouse /registry",
+    "metric": "Speed Index",
+    "unit": "ms",
+    "before": 18133.315917515036,
+    "after": 1395.287469696092,
+    "improvement": 92.30539259315292
+  },
+  {
+    "group": "Lighthouse /registry",
+    "metric": "DOM elements",
+    "unit": "",
+    "before": 90204,
+    "after": 583,
+    "improvement": 99.35368719790696
+  },
+  {
+    "group": "Load /registry",
+    "metric": "Time to grid rendered",
+    "unit": "ms",
+    "before": 7387.899999999907,
+    "after": 785.3000000000029,
+    "improvement": 89.37045709876944
+  },
+  {
+    "group": "Load /registry",
+    "metric": "Grid render commit",
+    "unit": "ms",
+    "before": 3747.2000000008848,
+    "after": 139.80000000001746,
+    "improvement": 96.26921434671263
+  },
+  {
+    "group": "Load /registry",
+    "metric": "Total Blocking Time (load)",
+    "unit": "ms",
+    "before": 9012,
+    "after": 428,
+    "improvement": 95.25077674212162
+  },
+  {
+    "group": "Load /registry",
+    "metric": "Rows rendered on mount",
+    "unit": "",
+    "before": 5000,
+    "after": 21,
+    "improvement": 99.58
+  },
+  {
+    "group": "Load /registry",
+    "metric": "DOM nodes",
+    "unit": "",
+    "before": 90211,
+    "after": 593,
+    "improvement": 99.34265222644689
+  },
+  {
+    "group": "Load /registry",
+    "metric": "JS heap after load",
+    "unit": "MB",
+    "before": 37.73661804199219,
+    "after": 6.09014892578125,
+    "improvement": 83.86143422019346
+  },
+  {
+    "group": "Idle 5 s",
+    "metric": "React commits (any size)",
+    "unit": "",
+    "before": 4,
+    "after": 5,
+    "improvement": null
+  },
+  {
+    "group": "Idle 5 s",
+    "metric": "Row re-renders",
+    "unit": "",
+    "before": 10000,
+    "after": 0,
+    "improvement": 100
+  },
+  {
+    "group": "Idle 5 s",
+    "metric": "Total commit time",
+    "unit": "ms",
+    "before": 5489.199999998324,
+    "after": 1.9999999999708962,
+    "improvement": 99.96356481818897
+  },
+  {
+    "group": "Toggle 3 rows",
+    "metric": "Interaction latency (max)",
+    "unit": "ms",
+    "before": 3272,
+    "after": 40,
+    "improvement": 98.77750611246944
+  },
+  {
+    "group": "Toggle 3 rows",
+    "metric": "Commit time (total)",
+    "unit": "ms",
+    "before": 7227.599999998929,
+    "after": 18.300000000017462,
+    "improvement": 99.74680391831285
+  },
+  {
+    "group": "Toggle 3 rows",
+    "metric": "Row re-renders",
+    "unit": "",
+    "before": 15000,
+    "after": 63,
+    "improvement": 99.58
+  },
+  {
+    "group": "Sort by column",
+    "metric": "Interaction latency",
+    "unit": "ms",
+    "before": 7240,
+    "after": 56,
+    "improvement": 99.22651933701657
+  },
+  {
+    "group": "Sort by column",
+    "metric": "Commit time",
+    "unit": "ms",
+    "before": 2532.900000001304,
+    "after": 7,
+    "improvement": 99.72363693789742
+  },
+  {
+    "group": "Type \"kaspi\" (5 keys)",
+    "metric": "Keystroke latency (max, INP)",
+    "unit": "ms",
+    "before": 3128,
+    "after": 392,
+    "improvement": 87.46803069053708
+  },
+  {
+    "group": "Type \"kaspi\" (5 keys)",
+    "metric": "Keystroke latency (mean)",
+    "unit": "ms",
+    "before": 1229.3333333333333,
+    "after": 108,
+    "improvement": 91.21475054229936
+  },
+  {
+    "group": "Type \"kaspi\" (5 keys)",
+    "metric": "Total Blocking Time",
+    "unit": "ms",
+    "before": 6354,
+    "after": 42,
+    "improvement": 99.33899905571295
+  },
+  {
+    "group": "Type \"kaspi\" (5 keys)",
+    "metric": "Row re-renders",
+    "unit": "",
+    "before": 6903,
+    "after": 105,
+    "improvement": 98.47892220773576
+  },
+  {
+    "group": "Scroll 60 frames",
+    "metric": "Average FPS",
+    "unit": "fps",
+    "before": 32.77959886660367,
+    "after": 60.008136696501175,
+    "improvement": 83.06550040683486
+  },
+  {
+    "group": "Scroll 60 frames",
+    "metric": "Longest frame",
+    "unit": "ms",
+    "before": 116.59999999999854,
+    "after": 16.80000000000109,
+    "improvement": 85.59176672384108
+  }
+]
