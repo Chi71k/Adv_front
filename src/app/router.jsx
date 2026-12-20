@@ -1,6 +1,5 @@
-// Route table.
-// BASELINE (Assignment 2): all pages are imported eagerly, so the whole app (including
-// Recharts) is downloaded and parsed before the first screen is shown.
+// Route table. Feature pages are lazy (React.lazy), so each page is its
+// own JS chunk; <Suspense> (here and in AppLayout) shows a spinner while a chunk downloads.
 import { Suspense } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import { LoginPage, ProfilePage } from '@/features/auth';
