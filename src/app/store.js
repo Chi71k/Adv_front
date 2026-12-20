@@ -7,6 +7,7 @@ import { scannerReducer } from '@/features/scanner';
 import { casesReducer } from '@/features/cases';
 import { notificationsReducer } from '@/features/notifications';
 import { settingsReducer } from '@/features/settings';
+import { registryReducer } from '@/features/registry';
 
 // Root reducer = one key per feature. Each feature owns its slice of state.
 const reducer = {
@@ -15,6 +16,7 @@ const reducer = {
   cases: casesReducer,
   notifications: notificationsReducer,
   settings: settingsReducer,
+  registry: registryReducer,
 };
 
 export function setupStore({ api = defaultApi, preloadedState } = {}) {

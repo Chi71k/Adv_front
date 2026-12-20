@@ -6,12 +6,14 @@ import { createHttpClient } from '@/shared/api/httpClient';
 import { createAuthApi } from '@/features/auth';
 import { createScannerApi } from '@/features/scanner';
 import { createCasesApi } from '@/features/cases';
+import { createRegistryApi } from '@/features/registry';
 
 export function createApi(http) {
   return {
     auth: createAuthApi(http),
     scanner: createScannerApi(http),
     cases: createCasesApi(http),
+    registry: createRegistryApi(http),
   };
 }
 

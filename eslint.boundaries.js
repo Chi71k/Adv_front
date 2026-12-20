@@ -1,6 +1,6 @@
 // "Enforced architecture": import rules checked by ESLint (no-restricted-imports).
 // Dependency direction: app -> features -> shared. Features talk only via public APIs.
-const FEATURES = ['auth', 'scanner', 'cases', 'dashboard', 'notifications', 'settings'];
+const FEATURES = ['auth', 'scanner', 'cases', 'dashboard', 'notifications', 'settings', 'registry'];
 
 // The ONLY allowed feature -> feature edges (read-only, through index.js):
 // notifications reacts to cases actions; dashboard derives data from scanner and cases.

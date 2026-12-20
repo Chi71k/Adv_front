@@ -7,11 +7,15 @@ import { authRouter } from './routes/auth.js';
 import { scanRouter } from './routes/scan.js';
 import { collectionRouter } from './routes/collection.js';
 import { commentsRouter } from './routes/comments.js';
+import { registryRouter } from './routes/registry.js';
 
 const PORT = Number(process.env.MOCK_PORT || 4000);
 const FAIL_RATE = Number(process.env.MOCK_FAIL_RATE || 0); // e.g. 0.1 = 10% random errors
-const MIN_DELAY = 400;
-const MAX_DELAY = 800;
+// MOCK_DELAY=<ms> fixes the latency (used by the benchmark scripts for repeatable results).
+const FIXED_DELAY = process.env.MOCK_DELAY !== undefined ? Number(process.env.MOCK_DELAY) : null;
+const MIN_DELAY = FIXED_DELAY ?? 400;
+const MAX_DELAY = FIXED_DELAY ?? 800;
+const REGISTRY_SIZE = Number(process.env.REGISTRY_SIZE || 5000);
 
 const db = createDb();
 const app = express();
@@ -46,11 +50,12 @@ app.use('/api/scan', scanRouter(db));
 app.use('/api/scans', collectionRouter(db, 'scans', 'scan'));
 app.use('/api/cases/:id/comments', commentsRouter(db));
 app.use('/api/cases', collectionRouter(db, 'cases', 'case'));
+app.use('/api/registry', registryRouter({ size: REGISTRY_SIZE }));
 
 app.use((_req, res) => res.status(404).json({ message: 'Endpoint not found' }));
 
 app.listen(PORT, () => {
   process.stdout.write(
-    `Mock API on http://localhost:${PORT}/api  (fail rate: ${FAIL_RATE * 100}%)\n`,
+    `Mock API on http://localhost:${PORT}/api  (fail rate: ${FAIL_RATE * 100}%, registry: ${REGISTRY_SIZE} records)\n`,
   );
 });
