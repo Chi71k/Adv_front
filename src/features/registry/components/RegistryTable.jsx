@@ -1,13 +1,18 @@
+import { memo } from 'react';
 import PropTypes from 'prop-types';
 import { COLUMNS } from './columns';
 import { RegistryRow } from './RegistryRow';
 import { recordShape, sortShape } from './propTypes';
 
+// A constant object: an inline style={{...}} would be a NEW object every render and
+// would defeat React.memo of the row (shallow comparison sees a different reference).
+const ROW_STYLE = { height: 40 };
+
 /**
- * BASELINE grid: renders a <tr> for EVERY record (5000 rows ~ 50 000 DOM nodes) and
- * creates new inline callbacks and style objects for each row on every render.
+ * Grid that still renders a <tr> for EVERY record (fixed in O6 by virtualization).
+ * Rows get stable callbacks that take the record id, so React.memo can skip them.
  */
-export function RegistryTable({
+function RegistryTableComponent({
   rows,
   selectedIds,
   sort,
@@ -61,9 +66,9 @@ export function RegistryTable({
               key={record.id}
               record={record}
               selected={selectedIds.has(record.id)}
-              onToggle={() => onToggleRow(record.id)}
-              onOpen={() => onOpen(record.id)}
-              style={{ height: 40 }}
+              onToggle={onToggleRow}
+              onOpen={onOpen}
+              style={ROW_STYLE}
             />
           ))}
         </tbody>
@@ -72,7 +77,7 @@ export function RegistryTable({
   );
 }
 
-RegistryTable.propTypes = {
+RegistryTableComponent.propTypes = {
   rows: PropTypes.arrayOf(recordShape).isRequired,
   selectedIds: PropTypes.instanceOf(Set).isRequired,
   sort: sortShape.isRequired,
@@ -81,3 +86,6 @@ RegistryTable.propTypes = {
   onToggleAll: PropTypes.func.isRequired,
   onOpen: PropTypes.func.isRequired,
 };
+
+// OPTIMIZATION (React.memo): skip re-render when props are shallow-equal.
+export const RegistryTable = memo(RegistryTableComponent);

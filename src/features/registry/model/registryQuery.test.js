@@ -72,4 +72,23 @@ describe('registry query functions', () => {
     const csv = toCsv([rec('x', { url: 'https://a.kz/?q="1"' })]);
     expect(csv.split('\n')[1]).toContain('"https://a.kz/?q=""1"""');
   });
+
+  it('single-pass statistics match a straightforward reference implementation', () => {
+    const verdicts = ['safe', 'suspicious', 'fraudulent'];
+    const many = Array.from({ length: 999 }, (_, i) =>
+      rec(`r${i}`, {
+        riskScore: ((i * 37) % 101) / 100,
+        verdict: verdicts[i % 3],
+        country: ['KZ', 'RU', 'US'][i % 3 === 0 ? 0 : (i * 7) % 3],
+      }),
+    );
+    const stats = computeStats(many, { countries: ['KZ', 'RU', 'US'], categories: ['news'] });
+    const sorted = many.map((r) => r.riskScore).sort((a, b) => a - b);
+    expect(stats.medianRisk).toBe(sorted[Math.floor(many.length / 2)]);
+    expect(stats.verdicts.map((v) => v.count)).toEqual(
+      verdicts.map((v) => many.filter((r) => r.verdict === v).length),
+    );
+    const riskyKz = many.filter((r) => r.country === 'KZ' && r.verdict !== 'safe').length;
+    expect(stats.byCountry.find((c) => c.name === 'KZ').count).toBe(riskyKz);
+  });
 });

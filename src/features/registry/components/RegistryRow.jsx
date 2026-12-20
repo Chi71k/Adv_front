@@ -1,20 +1,19 @@
+import { memo } from 'react';
 import PropTypes from 'prop-types';
 import { Badge } from '@/shared/ui';
 import { countRender } from '@/shared/lib/perf';
 import { SSL_TONE, VERDICT_TONE } from './columns';
 import { recordShape } from './propTypes';
 
-/**
- * One grid row.
- * BASELINE: formatters are created on every call (new Intl.* per cell), the component is
- * not memoized, and the parent passes fresh inline callbacks/objects on every render.
- */
-export function RegistryRow({ record, selected, onToggle, onOpen, style }) {
+// OPTIMIZED (P7): formatters are created once per module, not once per cell per render.
+const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' });
+const numberFormat = new Intl.NumberFormat('en-GB');
+
+/** One grid row. */
+function RegistryRowComponent({ record, selected, onToggle, onOpen, style }) {
   countRender('RegistryRow');
-  const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' }).format(
-    new Date(record.lastScanned),
-  );
-  const age = new Intl.NumberFormat('en-GB').format(record.domainAgeDays);
+  const date = dateFormat.format(new Date(record.lastScanned));
+  const age = numberFormat.format(record.domainAgeDays);
   return (
     <tr
       style={style}
@@ -27,14 +26,14 @@ export function RegistryRow({ record, selected, onToggle, onOpen, style }) {
           type="checkbox"
           aria-label={`Select ${record.url}`}
           checked={selected}
-          onChange={onToggle}
+          onChange={() => onToggle(record.id)}
           className="accent-indigo-600"
         />
       </td>
       <td className="max-w-0 truncate px-2 py-1.5 font-mono text-xs">
         <button
           type="button"
-          onClick={onOpen}
+          onClick={() => onOpen(record.id)}
           title={record.url}
           className="text-indigo-600 hover:underline"
         >
@@ -66,10 +65,13 @@ export function RegistryRow({ record, selected, onToggle, onOpen, style }) {
   );
 }
 
-RegistryRow.propTypes = {
+RegistryRowComponent.propTypes = {
   record: recordShape.isRequired,
   selected: PropTypes.bool.isRequired,
   onToggle: PropTypes.func.isRequired,
   onOpen: PropTypes.func.isRequired,
   style: PropTypes.object,
 };
+
+// OPTIMIZATION (React.memo): skip re-render when props are shallow-equal.
+export const RegistryRow = memo(RegistryRowComponent);

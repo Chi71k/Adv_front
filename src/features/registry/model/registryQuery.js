@@ -15,52 +15,84 @@ export function filterRecords(records, filters) {
   });
 }
 
+// Created ONCE per module: building an Intl.Collator is expensive, comparing with it is cheap.
+const collator = new Intl.Collator('en', { sensitivity: 'base' });
+
 /**
  * Sorts a COPY of the records (never mutates props/state).
- * BASELINE version: string columns use localeCompare and date columns are parsed with
- * new Date() inside the comparator, i.e. ~2 * n * log2(n) Date objects per sort.
+ * OPTIMIZED: ISO-8601 timestamps are compared as plain strings (their lexical order equals
+ * chronological order) instead of creating 2 Date objects per comparison, and strings use a
+ * cached Intl.Collator instead of String.prototype.localeCompare.
  */
 export function sortRecords(records, sort) {
   const dir = sort.dir === 'asc' ? 1 : -1;
-  return [...records].sort((a, b) => {
-    const x = a[sort.key];
-    const y = b[sort.key];
-    if (sort.key === 'lastScanned') return (new Date(x) - new Date(y)) * dir;
-    if (typeof x === 'string') return x.localeCompare(y) * dir;
-    return (x - y) * dir;
-  });
+  const { key } = sort;
+  const sample = records[0]?.[key];
+  let compare;
+  if (key === 'lastScanned' || key === 'firstSeen') {
+    compare = (a, b) => (a[key] < b[key] ? -dir : a[key] > b[key] ? dir : 0);
+  } else if (typeof sample === 'string') {
+    compare = (a, b) => collator.compare(a[key], b[key]) * dir;
+  } else {
+    compare = (a, b) => (a[key] - b[key]) * dir;
+  }
+  return [...records].sort(compare);
 }
 
 /**
  * Aggregates for the statistics panel.
- * BASELINE version: one full pass over the array per metric (filter() for every verdict,
- * country and category) plus a full sort just to get the median -> O(k * n + n log n).
+ * OPTIMIZED: ONE pass over the records with counters (O(n)) instead of a filter() per
+ * verdict / country / category. The median is taken from a 101-bucket histogram
+ * (risk scores have 2 decimals) instead of sorting all scores (O(n log n)).
  */
 export function computeStats(records, { countries, categories }) {
   const total = records.length;
-  const avgRisk = total ? records.reduce((sum, r) => sum + r.riskScore, 0) / total : 0;
-  const sortedScores = [...records].map((r) => r.riskScore).sort((a, b) => a - b);
-  const medianRisk = total ? sortedScores[Math.floor(total / 2)] : 0;
-  const verdicts = ['safe', 'suspicious', 'fraudulent'].map((verdict) => ({
-    name: verdict,
-    count: records.filter((r) => r.verdict === verdict).length,
-  }));
-  const byCountry = countries
-    .map((country) => ({
-      name: country,
-      count: records.filter((r) => r.country === country && r.verdict !== 'safe').length,
-    }))
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 6);
-  const byCategory = categories
-    .map((category) => ({
-      name: category,
-      count: records.filter((r) => r.category === category).length,
-    }))
-    .sort((a, b) => b.count - a.count);
-  const sslIssues = records.filter((r) => r.ssl !== 'valid').length;
-  const youngDomains = records.filter((r) => r.domainAgeDays < 30).length;
-  return { total, avgRisk, medianRisk, verdicts, byCountry, byCategory, sslIssues, youngDomains };
+  const verdictCount = { safe: 0, suspicious: 0, fraudulent: 0 };
+  const riskyByCountry = Object.fromEntries(countries.map((c) => [c, 0]));
+  const byCategoryCount = Object.fromEntries(categories.map((c) => [c, 0]));
+  const histogram = new Array(101).fill(0);
+  let riskSum = 0;
+  let sslIssues = 0;
+  let youngDomains = 0;
+
+  for (const r of records) {
+    riskSum += r.riskScore;
+    verdictCount[r.verdict] += 1;
+    if (r.verdict !== 'safe') riskyByCountry[r.country] += 1;
+    byCategoryCount[r.category] += 1;
+    histogram[Math.round(r.riskScore * 100)] += 1;
+    if (r.ssl !== 'valid') sslIssues += 1;
+    if (r.domainAgeDays < 30) youngDomains += 1;
+  }
+
+  let medianRisk = 0;
+  const middle = Math.floor(total / 2); // same element as sorted[floor(n / 2)]
+  for (let bucket = 0, seen = 0; bucket <= 100 && total; bucket += 1) {
+    seen += histogram[bucket];
+    if (seen > middle) {
+      medianRisk = bucket / 100;
+      break;
+    }
+  }
+
+  const toList = (counts) =>
+    Object.entries(counts)
+      .map(([name, count]) => ({ name, count }))
+      .sort((a, b) => b.count - a.count);
+
+  return {
+    total,
+    avgRisk: total ? riskSum / total : 0,
+    medianRisk,
+    verdicts: ['safe', 'suspicious', 'fraudulent'].map((name) => ({
+      name,
+      count: verdictCount[name],
+    })),
+    byCountry: toList(riskyByCountry).slice(0, 6),
+    byCategory: toList(byCategoryCount),
+    sslIssues,
+    youngDomains,
+  };
 }
 
 /** Distinct values of a field, sorted (used for filter options). */

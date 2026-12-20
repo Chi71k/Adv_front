@@ -49,7 +49,7 @@ export function DetailsDrawer({ record, onClose }) {
         {fields.map(([label, value]) => (
           <div key={label} className="contents">
             <dt className="text-slate-500">{label}</dt>
-            <dd className="capitalize">{value}</dd>
+            <dd className="break-all">{value}</dd>
           </div>
         ))}
       </dl>

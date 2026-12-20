@@ -1,8 +1,7 @@
+import { memo } from 'react';
+import { RiskByCountryChart } from './RiskByCountryChart';
 import PropTypes from 'prop-types';
-import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { countRender } from '@/shared/lib/perf';
-
-const COLORS = { light: '#257de0', dark: '#338ced' };
 
 function Kpi({ label, value }) {
   return (
@@ -15,7 +14,7 @@ function Kpi({ label, value }) {
 Kpi.propTypes = { label: PropTypes.string.isRequired, value: PropTypes.node.isRequired };
 
 /** KPIs + "risky URLs by country" chart for the CURRENT filter result. */
-export function StatsPanel({ stats, theme }) {
+function StatsPanelComponent({ stats, theme }) {
   countRender('StatsPanel');
   const verdict = Object.fromEntries(stats.verdicts.map((v) => [v.name, v.count]));
   return (
@@ -32,14 +31,7 @@ export function StatsPanel({ stats, theme }) {
       </div>
       <div>
         <p className="mb-1 text-xs text-slate-500">Risky URLs by country (top 6)</p>
-        <ResponsiveContainer width="100%" height={150}>
-          <BarChart data={stats.byCountry} margin={{ top: 4, right: 8, left: -24, bottom: 0 }}>
-            <XAxis dataKey="name" tickLine={false} fontSize={11} />
-            <YAxis allowDecimals={false} tickLine={false} fontSize={11} />
-            <Tooltip />
-            <Bar dataKey="count" name="Risky URLs" fill={COLORS[theme]} radius={[3, 3, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
+        <RiskByCountryChart data={stats.byCountry} theme={theme} />
       </div>
     </div>
   );
@@ -49,7 +41,7 @@ const countShape = PropTypes.arrayOf(
   PropTypes.shape({ name: PropTypes.string.isRequired, count: PropTypes.number.isRequired }),
 );
 
-StatsPanel.propTypes = {
+StatsPanelComponent.propTypes = {
   stats: PropTypes.shape({
     total: PropTypes.number.isRequired,
     avgRisk: PropTypes.number.isRequired,
@@ -61,3 +53,6 @@ StatsPanel.propTypes = {
   }).isRequired,
   theme: PropTypes.oneOf(['light', 'dark']).isRequired,
 };
+
+// OPTIMIZATION (React.memo): the panel re-renders only when stats or theme change.
+export const StatsPanel = memo(StatsPanelComponent);

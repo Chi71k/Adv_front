@@ -1,18 +1,15 @@
-// URL Registry page (Assignment 2) - BASELINE implementation.
-// Intentionally written the "naive" way to have a measurable starting point:
-//   P1  every record is rendered as a DOM row (no virtualization)
-//   P2  filter + sort + statistics are recomputed in the render body on EVERY render
-//   P3  inline callbacks / objects are recreated on every render
-//   P4  no React.memo -> any state change re-renders all rows
-//   P5  search input drives filtering synchronously on every keystroke
-//   P7  rows create Intl formatters per cell (see RegistryRow)
-//   P8  a 1-second "updated N s ago" ticker lives in the page state -> whole page
-//       (and 5000 rows) re-render every second while the user does nothing
-import { Profiler, useEffect, useState } from 'react';
+// URL Registry page (Assignment 2) - OPTIMIZED implementation.
+// Problems of the baseline (git tag v1-baseline) and how they are fixed here:
+//   - a 1-second timer in this component re-rendered all rows -> moved into <LastUpdated>
+//   - filter / sort / statistics recomputed on every render     -> useMemo
+//   - new inline callbacks for every row on every render         -> useCallback
+//   - every row re-rendered on any change                        -> React.memo (components/)
+//   - all 5000 rows in the DOM                                   -> react-window (RegistryTable)
+import { Profiler, useCallback, useEffect, useMemo, useState } from 'react';
 import { Button, Card, EmptyState, ErrorState, Spinner } from '@/shared/ui';
 import { useAsyncStatus } from '@/shared/hooks';
 import { useTheme } from '@/shared/context/ThemeContext';
-import { isTickerPaused, mark, onRenderCallback } from '@/shared/lib/perf';
+import { mark, onRenderCallback } from '@/shared/lib/perf';
 import { useRegistry } from '../hooks/useRegistry';
 import { DEFAULT_FILTERS, DEFAULT_SORT } from '../model/columns';
 import {
@@ -25,6 +22,7 @@ import {
 import { RegistryToolbar } from '../components/RegistryToolbar';
 import { StatsPanel } from '../components/StatsPanel';
 import { RegistryTable } from '../components/RegistryTable';
+import { LastUpdated } from '../components/LastUpdated';
 import { DetailsDrawer } from '../components/DetailsDrawer';
 
 function downloadCsv(records) {
@@ -45,40 +43,57 @@ export default function RegistryPage() {
   const [sort, setSort] = useState(DEFAULT_SORT);
   const [selectedIds, setSelectedIds] = useState(new Set());
   const [openId, setOpenId] = useState(null);
-  const [now, setNow] = useState(Date.now());
-
-  // P8: page-level ticker.
-  useEffect(() => {
-    const timer = setInterval(() => {
-      if (!isTickerPaused()) setNow(Date.now());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
 
   useEffect(() => {
     if (records.length) mark('registry:rendered');
   }, [records.length]);
 
-  // P2: everything below runs on every render (including every ticker second).
-  const countries = distinctValues(records, 'country');
-  const categories = distinctValues(records, 'category');
-  const filtered = filterRecords(records, filters);
-  const rows = sortRecords(filtered, sort);
-  const stats = computeStats(filtered, { countries, categories });
-  const openRecord = records.find((r) => r.id === openId);
-  const selected = records.filter((r) => selectedIds.has(r.id));
+  // OPTIMIZATION (useMemo): derived data is recomputed only when its inputs change.
+  // Typing in the search box no longer re-sorts when the sort did not change, toggling a
+  // checkbox no longer re-filters/re-sorts/re-aggregates 5000 records, etc.
+  const countries = useMemo(() => distinctValues(records, 'country'), [records]);
+  const categories = useMemo(() => distinctValues(records, 'category'), [records]);
+  const filtered = useMemo(() => filterRecords(records, filters), [records, filters]);
+  const rows = useMemo(() => sortRecords(filtered, sort), [filtered, sort]);
+  const stats = useMemo(
+    () => computeStats(filtered, { countries, categories }),
+    [filtered, countries, categories],
+  );
+  const openRecord = useMemo(() => records.find((r) => r.id === openId), [records, openId]);
+
+  // OPTIMIZATION (useCallback): handlers keep the same identity between renders, so the
+  // memoized children (toolbar, table, rows) see equal props and can skip re-rendering.
+  // Functional setState (prev => next) removes the dependency on the current state value.
+  const handleFiltersChange = useCallback((patch) => setFilters((f) => ({ ...f, ...patch })), []);
+  const handleFiltersReset = useCallback(() => setFilters(DEFAULT_FILTERS), []);
+  const handleSort = useCallback(
+    (key) => setSort((s) => ({ key, dir: s.key === key && s.dir === 'desc' ? 'asc' : 'desc' })),
+    [],
+  );
+  const handleToggleRow = useCallback((id) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }, []);
+  const handleToggleAll = useCallback((visible) => {
+    setSelectedIds((prev) =>
+      visible.every((r) => prev.has(r.id)) ? new Set() : new Set(visible.map((r) => r.id)),
+    );
+  }, []);
+  const handleCloseDetails = useCallback(() => setOpenId(null), []);
 
   if (isError) return <ErrorState message={error} onRetry={retry} />;
   if (isLoading || records.length === 0) return <Spinner label="Loading registry…" />;
-
-  const secondsAgo = loadedAt ? Math.max(0, Math.round((now - Date.parse(loadedAt)) / 1000)) : 0;
 
   return (
     <Profiler id="RegistryPage" onRender={onRenderCallback}>
       <div className="flex flex-col gap-4">
         <Card
           title={`URL Registry (${rows.length} of ${records.length})`}
-          actions={<span className="text-xs text-slate-500">Updated {secondsAgo}s ago</span>}
+          actions={<LastUpdated since={loadedAt} />}
         >
           <StatsPanel stats={stats} theme={theme} />
         </Card>
@@ -91,7 +106,8 @@ export default function RegistryPage() {
                 size="sm"
                 variant="secondary"
                 disabled={selectedIds.size === 0}
-                onClick={() => downloadCsv(selected)}
+                // computed on demand, not on every render
+                onClick={() => downloadCsv(records.filter((r) => selectedIds.has(r.id)))}
               >
                 Export CSV
               </Button>
@@ -103,8 +119,8 @@ export default function RegistryPage() {
               filters={filters}
               categories={categories}
               countries={countries}
-              onChange={(patch) => setFilters({ ...filters, ...patch })}
-              onReset={() => setFilters(DEFAULT_FILTERS)}
+              onChange={handleFiltersChange}
+              onReset={handleFiltersReset}
             />
           </div>
           {rows.length === 0 ? (
@@ -114,24 +130,14 @@ export default function RegistryPage() {
               rows={rows}
               selectedIds={selectedIds}
               sort={sort}
-              onSort={(key) =>
-                setSort({ key, dir: sort.key === key && sort.dir === 'desc' ? 'asc' : 'desc' })
-              }
-              onToggleRow={(id) => {
-                const next = new Set(selectedIds);
-                if (next.has(id)) next.delete(id);
-                else next.add(id);
-                setSelectedIds(next);
-              }}
-              onToggleAll={(visible) => {
-                const allOn = visible.every((r) => selectedIds.has(r.id));
-                setSelectedIds(allOn ? new Set() : new Set(visible.map((r) => r.id)));
-              }}
-              onOpen={(id) => setOpenId(id)}
+              onSort={handleSort}
+              onToggleRow={handleToggleRow}
+              onToggleAll={handleToggleAll}
+              onOpen={setOpenId}
             />
           )}
         </Card>
-        {openRecord && <DetailsDrawer record={openRecord} onClose={() => setOpenId(null)} />}
+        {openRecord && <DetailsDrawer record={openRecord} onClose={handleCloseDetails} />}
       </div>
     </Profiler>
   );

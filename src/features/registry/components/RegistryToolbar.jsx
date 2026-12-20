@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import PropTypes from 'prop-types';
 import { SelectField, TextField } from '@/shared/ui';
 import { filtersShape } from './propTypes';
@@ -8,7 +9,7 @@ const withAll = (label, values) => [
 ];
 
 /** Search + filters of the registry grid (presentational). */
-export function RegistryToolbar({ filters, categories, countries, onChange, onReset }) {
+function RegistryToolbarComponent({ filters, categories, countries, onChange, onReset }) {
   return (
     <div className="grid items-end gap-3 md:grid-cols-6">
       <TextField
@@ -68,10 +69,13 @@ export function RegistryToolbar({ filters, categories, countries, onChange, onRe
   );
 }
 
-RegistryToolbar.propTypes = {
+RegistryToolbarComponent.propTypes = {
   filters: filtersShape.isRequired,
   categories: PropTypes.arrayOf(PropTypes.string).isRequired,
   countries: PropTypes.arrayOf(PropTypes.string).isRequired,
   onChange: PropTypes.func.isRequired,
   onReset: PropTypes.func.isRequired,
 };
+
+// OPTIMIZATION (React.memo): the toolbar re-renders only when its props change.
+export const RegistryToolbar = memo(RegistryToolbarComponent);
