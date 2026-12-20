@@ -5,7 +5,8 @@
  *    (vite preview sends uncompressed files, which would distort transfer sizes);
  *  - long-term caching for hashed /assets/* files;
  *  - SPA fallback to index.html;
- *  - forwards /api/* to the mock server.
+ *  - forwards /api/* to the mock server, gzip-compressing JSON like a real API gateway would
+ *    (the 5000-record registry is ~2 MB raw, ~0.3 MB gzip).
  *
  * node perf/preview-server.mjs --dir dist --port 4180 --api http://localhost:4100
  */
@@ -52,9 +53,13 @@ app.use('/api', express.raw({ type: '*/*' }), async (req, res) => {
     },
     body: ['GET', 'HEAD'].includes(req.method) ? undefined : req.body,
   });
+  const body = Buffer.from(await upstream.arrayBuffer());
   res.status(upstream.status);
   res.set('content-type', upstream.headers.get('content-type') ?? 'application/json');
-  res.send(Buffer.from(await upstream.arrayBuffer()));
+  if (body.length > 1024 && (req.headers['accept-encoding'] ?? '').includes('gzip')) {
+    res.set('content-encoding', 'gzip');
+    res.send(gzipSync(body, { level: 6 }));
+  } else res.send(body);
 });
 
 app.get('*', (req, res) => {

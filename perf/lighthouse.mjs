@@ -13,7 +13,7 @@
  * performance score is kept (HTML report saved for screenshots).
  */
 import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { parseArgs } from 'node:util';
 import puppeteer from 'puppeteer-core';
 import lighthouse from 'lighthouse';
@@ -99,7 +99,12 @@ const pick = (lhr) => {
 };
 
 mkdirSync('perf/results', { recursive: true });
-const summary = { label: args.label, date: new Date().toISOString(), runs: RUNS, pages: {} };
+const summaryFile = `perf/results/lighthouse-${args.label}.json`;
+// With LH_PAGES, other pages already measured in this file are kept.
+const summary =
+  process.env.LH_PAGES && existsSync(summaryFile)
+    ? JSON.parse(readFileSync(summaryFile, 'utf-8'))
+    : { label: args.label, date: new Date().toISOString(), runs: RUNS, pages: {} };
 
 // LH_PAGES=registry limits the audit to some pages (handy while debugging).
 const only = process.env.LH_PAGES?.split(',');
@@ -136,9 +141,13 @@ for (const target of PAGES.filter((p) => !only || only.includes(p.name))) {
   results.sort((a, b) => a.metrics.score - b.metrics.score);
   const med = results[Math.floor(results.length / 2)];
   writeFileSync(`perf/results/lighthouse-${args.label}-${target.name}.html`, med.report);
-  summary.pages[target.name] = { median: med.metrics, all: results.map((r) => r.metrics) };
+  summary.pages[target.name] = {
+    runs: RUNS,
+    median: med.metrics,
+    all: results.map((r) => r.metrics),
+  };
 }
 
-writeFileSync(`perf/results/lighthouse-${args.label}.json`, JSON.stringify(summary, null, 2));
+writeFileSync(summaryFile, JSON.stringify(summary, null, 2));
 process.stdout.write(`Saved perf/results/lighthouse-${args.label}.json\n`);
 process.exit(0);

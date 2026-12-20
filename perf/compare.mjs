@@ -44,7 +44,7 @@ const ROWS = [
   ['Load /registry', 'Rows rendered on mount', '', R, rt('load', 'rowRenders')],
   ['Load /registry', 'DOM nodes', '', R, rt('load', 'domNodes')],
   ['Load /registry', 'JS heap after load', 'MB', R, rt('load', 'heapMB')],
-  ['Idle 5 s', 'React commits', '', R, rt('idle', 'commits')],
+  ['Idle 5 s', 'React commits (any size)', '', R, rt('idle', 'commits'), 'neutral'],
   ['Idle 5 s', 'Row re-renders', '', R, rt('idle', 'rowRenders')],
   ['Idle 5 s', 'Total commit time', 'ms', R, rt('idle', 'commitTimeTotal')],
   ['Toggle 3 rows', 'Interaction latency (max)', 'ms', R, rt('toggle', 'latencyMax')],
@@ -84,7 +84,9 @@ const md = [
   ),
   '',
   `Runtime: median of ${R.b.runs} runs, Chrome ${R.b.browser}, CPU throttling ${R.b.cpuThrottling}x, ${R.b.records} records.`,
-  `Lighthouse: median of ${L.b.runs} runs, desktop viewport, simulated Slow 4G + 4x CPU.`,
+  `Lighthouse: median of ${Object.entries(L.b.pages)
+    .map(([page, v]) => `${v.runs ?? L.b.runs} runs (/${page})`)
+    .join(', ')}, desktop viewport, simulated Slow 4G + 4x CPU.`,
 ].join('\n');
 
 writeFileSync('perf/results/comparison.md', `${md}\n`);
