@@ -15,6 +15,10 @@ URLs, reviews suspicious resources in a case queue and monitors detection statis
   (tag `v1-baseline`), profiled, and then optimized (tag `v2-optimized`).
   See [Assignment 2: performance](#assignment-2-performance) and
   [docs/performance-report.md](docs/performance-report.md).
+- **Assignment 3 — _Reactive Data Processing and Advanced Client-Side Routing_ (AITU, LO1, LO2)**:
+  server-side URL search with debounce and request cancellation, nested routes with filters in the
+  URL, and three roles. See [Assignment 3](#assignment-3-reactive-search-routing-and-roles) and
+  [docs/routing.md](docs/routing.md).
 
 ## Tech stack
 
@@ -45,7 +49,7 @@ npm run dev:all      # mock API (http://localhost:4000) + SPA (http://localhost:
 | `npm run mock:flaky`              | mock API where 30% of requests fail (error-state demo)         |
 | `npm run dev`                     | start the Vite dev server only (proxies `/api` to the mock)    |
 | `npm run dev:all`                 | both of the above via `concurrently`                           |
-| `npm run seed`                    | regenerate `mock-server/db.json` (3 users, 48 scans, 14 cases) |
+| `npm run seed`                    | regenerate `mock-server/db.json` (4 users, 48 scans, 14 cases) |
 | `npm test`                        | run unit + integration tests (Vitest)                          |
 | `npm run lint`                    | ESLint incl. architecture boundary rules                       |
 | `npm run format` / `format:check` | Prettier                                                       |
@@ -56,11 +60,12 @@ npm run dev:all      # mock API (http://localhost:4000) + SPA (http://localhost:
 
 ### Test accounts
 
-| Email                    | Password     | Role    |
-| ------------------------ | ------------ | ------- |
-| `analyst@fraudshield.kz` | `analyst123` | analyst |
-| `admin@fraudshield.kz`   | `admin123`   | admin   |
-| `second@fraudshield.kz`  | `analyst123` | analyst |
+| Email                    | Password     | Role                   |
+| ------------------------ | ------------ | ---------------------- |
+| `admin@fraudshield.kz`   | `admin123`   | Administrator          |
+| `manager@fraudshield.kz` | `manager123` | Manager                |
+| `analyst@fraudshield.kz` | `analyst123` | Regular user (analyst) |
+| `second@fraudshield.kz`  | `analyst123` | Regular user (analyst) |
 
 ### Demo URLs
 
@@ -79,7 +84,7 @@ All risky domains below are **invented for the demo** (lookalikes of brands); do
 | fraudulent | `https://halyk-bonus-verify.xyz/account`    | 0.85  |
 
 With the default threshold (0.70) every fraudulent URL creates a case and a notification
-automatically. Lower the threshold in **Settings** to 0.50 and suspicious URLs will create cases too.
+automatically. Lower the threshold in **Settings → Detection** (administrator) to 0.50 and suspicious URLs will create cases too.
 
 ### Simulating loading and errors
 
@@ -87,6 +92,20 @@ automatically. Lower the threshold in **Settings** to 0.50 and suspicious URLs w
 - `npm run mock:flaky` makes 30% of requests fail (`MOCK_FAIL_RATE=0.3`; any value 0–1 works).
 - Any request with `?fail=1` fails, e.g. <http://localhost:4000/api/cases?fail=1>.
 - Every failed request shows the shared `ErrorState`; lists offer a **Retry** button.
+
+## Assignment 3: reactive search, routing and roles
+
+| Task                | What to look at                                                                             |
+| ------------------- | ------------------------------------------------------------------------------------------- |
+| Reactive data       | **URL Search** page: `src/features/search/`, `src/shared/hooks/useDebouncedInput.js`        |
+| Routing             | `src/app/router.jsx`; filters in the URL: `src/shared/hooks/useUrlFilters.js`               |
+| Roles               | `src/shared/lib/permissions.js`, `src/app/ProtectedRoute.jsx`, `mock-server/permissions.js` |
+| Unauthorized access | tests `src/app/access.test.jsx` (client), `mock-server/app.test.js` (server)                |
+
+Route map, permission table and data-flow diagram: [docs/routing.md](docs/routing.md).
+
+Quick demo: sign in as `analyst` and open `/admin/users` → 403 page. Sign in as `manager` → **Team**
+appears and cases can be closed. Sign in as `admin` → **Administration**, change a user's role.
 
 ## Assignment 2: performance
 
@@ -126,7 +145,7 @@ Feature-based architecture with a composition root:
 
 ```
 app/        composition root: store, DI of the API, listeners, router, layout
-features/   auth · scanner · cases · dashboard · notifications · settings
+features/   auth · scanner · search · cases · team · users · dashboard · registry · notifications · settings
 shared/     UI kit, httpClient, hooks, ThemeContext, pure helpers
 ```
 
@@ -147,9 +166,10 @@ Details and diagrams: [`docs/architecture.md`](docs/architecture.md) and
 
 1. Presenters (`components/`) get props and return JSX; no Redux, no API calls.
 2. A feature is imported only via `@/features/<name>` (no deep imports).
-3. Features do not import each other; cross-feature logic lives in `app/`. The two documented
-   read-only exceptions are `notifications → cases` (reacts to its actions) and
-   `dashboard → scanner, cases` (derives statistics from their selectors).
+3. Features do not import each other; cross-feature logic lives in `app/`. The documented
+   read-only exceptions are `notifications → cases` (reacts to its actions),
+   `dashboard → scanner, cases` and `team → cases` (derive statistics from their selectors), and
+   `cases, settings, users → auth` (ask what the current user may do).
 4. `shared/` never imports `features/` or `app/`.
 5. Every async slice uses `status: 'idle' | 'loading' | 'succeeded' | 'failed'` and `error: string | null`.
 

@@ -75,7 +75,8 @@ flowchart TB
     APP --> SHARED
 ```
 
-Feature modules: `auth`, `scanner`, `cases`, `dashboard`, `notifications`, `settings`.
+Feature modules: `auth`, `scanner`, `cases`, `dashboard`, `notifications`, `settings`; later assignments
+added `registry` (A2), `search`, `team` and `users` (A3, see [routing.md](routing.md)).
 `dashboard` has no `api/` and no slice: it only derives data with selectors.
 
 ## 3. Key scenario: scan → auto-case → notification → dashboard
@@ -135,9 +136,10 @@ flowchart LR
 ```
 
 - Solid arrows: normal dependencies (direction `app → features → shared`).
-- Dashed arrows: the only two allowed feature-to-feature edges, through `index.js`, encoded in
+- Assignment 3 added `team → cases` and `cases, settings, users → auth` (permission checks).
+- Dashed arrows: allowed feature-to-feature edges, through `index.js`, encoded in
   `ALLOWED_FEATURE_DEPS` in `eslint.boundaries.js`. Any other edge fails `npm run lint`.
-- `scanner`, `cases`, `auth` and `settings` depend on no other feature.
+- `scanner`, `auth`, `registry` and `search` depend on no other feature.
 
 ## 5. State map
 
@@ -145,9 +147,11 @@ flowchart LR
 | --------------- | ------------- | ------------------------------------------------ | --------------------------------------------------------- |
 | `auth`          | auth          | `status`, `error`                                | user + fake token, persisted in localStorage by the thunk |
 | `scanner`       | scanner       | `scan.{status,error}`, `history.{status,error}`  | all scans, newest first                                   |
-| `cases`         | cases         | `list.{status,error}`, `mutation.{status,error}` | `createEntityAdapter`, filters, analysts                  |
+| `cases`         | cases         | `list.{status,error}`, `mutation.{status,error}` | `createEntityAdapter`, analysts (filters are in the URL)  |
 | `notifications` | notifications | — (synchronous)                                  | items + toast queue, filled by `extraReducers`            |
 | `settings`      | settings      | —                                                | `riskThreshold`, persisted by a listener                  |
+| `search`        | search        | `list.{status,error}`, `record.{status,error}`   | latest request only (`requestId`), filters are in the URL |
+| `users`         | users         | `list.{status,error}`, `mutation.{status,error}` | administrator only                                        |
 | _(dashboard)_   | —             | combines scanner + cases                         | no state, only `createSelector`                           |
 | ThemeContext    | shared        | —                                                | theme, density (UI only, not in Redux)                    |
 

@@ -30,3 +30,6 @@ docs/report-draft.md
 # Assignment 2: profiling build and Chrome traces
 dist-profile/
 perf/results/traces/
+
+# Assignment 3: personal notes
+docs/defense-guide-a3.md
