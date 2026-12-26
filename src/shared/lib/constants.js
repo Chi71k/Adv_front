@@ -28,3 +28,15 @@ export const CASE_STATUS_LABELS = Object.freeze({
   confirmed_fraud: 'Confirmed fraud',
   false_positive: 'False positive',
 });
+
+// Human-readable names of the ML features (keys come from the scoring service).
+export const FEATURE_LABELS = Object.freeze({
+  longUrl: 'URL longer than 75 characters',
+  noHttps: 'No HTTPS',
+  ipHost: 'IP address instead of domain',
+  atSymbol: '"@" symbol in URL',
+  manyHyphensOrSubdomains: 'Many hyphens or subdomains',
+  suspiciousTld: 'Suspicious TLD',
+  keywords: 'Sensitive keywords',
+  typosquatting: 'Looks like a known brand',
+});

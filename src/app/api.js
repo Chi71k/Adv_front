@@ -7,6 +7,8 @@ import { createAuthApi } from '@/features/auth';
 import { createScannerApi } from '@/features/scanner';
 import { createCasesApi } from '@/features/cases';
 import { createRegistryApi } from '@/features/registry';
+import { createSearchApi } from '@/features/search';
+import { createUsersApi } from '@/features/users';
 
 export function createApi(http) {
   return {
@@ -14,6 +16,8 @@ export function createApi(http) {
     scanner: createScannerApi(http),
     cases: createCasesApi(http),
     registry: createRegistryApi(http),
+    search: createSearchApi(http),
+    users: createUsersApi(http),
   };
 }
 

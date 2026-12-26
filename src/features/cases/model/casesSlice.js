@@ -47,7 +47,7 @@ const initialState = casesAdapter.getInitialState({
   list: { status: ASYNC_STATUS.IDLE, error: null },
   mutation: { status: ASYNC_STATUS.IDLE, error: null },
   analysts: [],
-  filters: { status: 'all', risk: 'all', search: '' },
+  analystsRequest: { status: ASYNC_STATUS.IDLE, error: null },
 });
 
 const mutations = [createCase, changeCaseStatus, assignCase, addCaseComment];
@@ -55,11 +55,7 @@ const mutations = [createCase, changeCaseStatus, assignCase, addCaseComment];
 const casesSlice = createSlice({
   name: 'cases',
   initialState,
-  reducers: {
-    filtersChanged: (state, action) => {
-      state.filters = { ...state.filters, ...action.payload };
-    },
-  },
+  reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(fetchCases.pending, (state) => {
@@ -72,8 +68,15 @@ const casesSlice = createSlice({
       .addCase(fetchCases.rejected, (state, action) => {
         state.list = { status: ASYNC_STATUS.FAILED, error: action.payload };
       })
+      .addCase(fetchAnalysts.pending, (state) => {
+        state.analystsRequest = { status: ASYNC_STATUS.LOADING, error: null };
+      })
       .addCase(fetchAnalysts.fulfilled, (state, action) => {
+        state.analystsRequest.status = ASYNC_STATUS.SUCCEEDED;
         state.analysts = action.payload;
+      })
+      .addCase(fetchAnalysts.rejected, (state, action) => {
+        state.analystsRequest = { status: ASYNC_STATUS.FAILED, error: action.payload };
       });
 
     // All write operations share one lifecycle: the server returns the updated case,
@@ -94,5 +97,4 @@ const casesSlice = createSlice({
   },
 });
 
-export const { filtersChanged } = casesSlice.actions;
 export default casesSlice.reducer;

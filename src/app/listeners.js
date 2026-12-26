@@ -6,6 +6,7 @@
 //   4. dashboard recomputes KPIs through memoized selectors
 // Any feature can be removed by deleting one listener here, not by editing other features.
 import { createListenerMiddleware } from '@reduxjs/toolkit';
+import { logout } from '@/features/auth';
 import { scanUrl } from '@/features/scanner';
 import { createCase } from '@/features/cases';
 import { selectRiskThreshold, startSettingsPersistence } from '@/features/settings';
@@ -23,9 +24,20 @@ export function registerAutoCaseListener(startListening) {
   });
 }
 
+/** The server answered 401 to any request: the session is no longer valid -> sign out. */
+export function registerSessionExpiredListener(startListening) {
+  return startListening({
+    predicate: (action) => action.meta?.httpStatus === 401,
+    effect: (_action, listenerApi) => {
+      listenerApi.dispatch(logout());
+    },
+  });
+}
+
 export function createAppListenerMiddleware() {
   const listener = createListenerMiddleware();
   registerAutoCaseListener(listener.startListening);
+  registerSessionExpiredListener(listener.startListening);
   startSettingsPersistence(listener.startListening);
   return listener;
 }

@@ -1,12 +1,28 @@
 // "Enforced architecture": import rules checked by ESLint (no-restricted-imports).
 // Dependency direction: app -> features -> shared. Features talk only via public APIs.
-const FEATURES = ['auth', 'scanner', 'cases', 'dashboard', 'notifications', 'settings', 'registry'];
+const FEATURES = [
+  'auth',
+  'scanner',
+  'cases',
+  'dashboard',
+  'notifications',
+  'settings',
+  'registry',
+  'search',
+  'team',
+  'users',
+];
 
 // The ONLY allowed feature -> feature edges (read-only, through index.js):
-// notifications reacts to cases actions; dashboard derives data from scanner and cases.
+// notifications reacts to cases actions; dashboard and team derive data from scanner and cases.
 export const ALLOWED_FEATURE_DEPS = {
   notifications: ['cases'],
   dashboard: ['scanner', 'cases'],
+  team: ['cases'],
+  // Assignment 3: these features ask auth "may the current user do this?" (useCan).
+  cases: ['auth'],
+  settings: ['auth'],
+  users: ['auth'],
 };
 
 const deepImports = {

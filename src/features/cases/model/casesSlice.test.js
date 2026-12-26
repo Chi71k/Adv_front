@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import reducer, { createCase, filtersChanged } from './casesSlice';
-import { selectFilteredCases } from './selectors';
+import reducer, { createCase } from './casesSlice';
+import { DEFAULT_FILTERS, parseFilters } from './filters';
+import { selectFilteredCases, selectWorkload } from './selectors';
 import { canTransition, getNextStatuses } from './workflow';
 
 const makeCase = (id, overrides = {}) => ({
@@ -21,11 +22,6 @@ describe('cases reducer', () => {
     expect(state.entities.c1.status).toBe('new');
     expect(state.mutation.status).toBe('succeeded');
   });
-
-  it('merges filter changes without touching other filters', () => {
-    const state = reducer(undefined, filtersChanged({ status: 'in_review' }));
-    expect(state.filters).toEqual({ status: 'in_review', risk: 'all', search: '' });
-  });
 });
 
 describe('selectFilteredCases (memoized selector)', () => {
@@ -35,13 +31,26 @@ describe('selectFilteredCases (memoized selector)', () => {
     .reduce(reducer, base);
 
   it('filters by status', () => {
-    const state = { cases: reducer(withCases, filtersChanged({ status: 'in_review' })) };
-    expect(selectFilteredCases(state).map((c) => c.id)).toEqual(['bb']);
+    const filters = parseFilters(new URLSearchParams('status=in_review'));
+    expect(selectFilteredCases({ cases: withCases }, filters).map((c) => c.id)).toEqual(['bb']);
+  });
+
+  it('ignores wrong values in the URL', () => {
+    expect(parseFilters(new URLSearchParams('status=hacked&risk=1'))).toEqual(DEFAULT_FILTERS);
+  });
+
+  it('counts open cases per person', () => {
+    const cases = { ...withCases, analysts: [{ id: 'u1', name: 'Ann' }] };
+    expect(selectWorkload({ cases })).toEqual([
+      { id: 'u1', name: 'Ann', open: 0, closed: 0 },
+      { id: 'none', name: 'Unassigned', open: 2, closed: 0 },
+    ]);
   });
 
   it('returns the same reference when inputs did not change', () => {
     const state = { cases: withCases };
-    expect(selectFilteredCases(state)).toBe(selectFilteredCases(state));
+    const first = selectFilteredCases(state, DEFAULT_FILTERS);
+    expect(selectFilteredCases(state, DEFAULT_FILTERS)).toBe(first);
   });
 });
 

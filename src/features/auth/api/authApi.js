@@ -3,5 +3,6 @@
 export function createAuthApi(http) {
   return {
     login: (credentials) => http.post('/auth/login', credentials),
+    fetchMe: () => http.get('/auth/me'),
   };
 }

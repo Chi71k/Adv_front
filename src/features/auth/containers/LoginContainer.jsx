@@ -9,7 +9,9 @@ export default function LoginContainer() {
   const { login, status, error, isAuthenticated } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const redirectTo = location.state?.from?.pathname || '/';
+  // Return to the page the user wanted, INCLUDING its query string (?q=...&page=2).
+  const from = location.state?.from;
+  const redirectTo = from ? `${from.pathname}${from.search}` : '/';
 
   if (isAuthenticated) return <Navigate to={redirectTo} replace />;
 
@@ -31,7 +33,9 @@ export default function LoginContainer() {
           error={error}
         />
         <p className="mt-4 text-xs text-slate-500">
-          Demo: analyst@fraudshield.kz / analyst123 · admin@fraudshield.kz / admin123
+          Demo accounts (@fraudshield.kz):
+          <br />
+          analyst / analyst123 · manager / manager123 · admin / admin123
         </p>
       </Card>
     </div>

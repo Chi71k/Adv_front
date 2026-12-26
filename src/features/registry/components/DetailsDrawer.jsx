@@ -1,19 +1,9 @@
 import PropTypes from 'prop-types';
 import { Badge, Button } from '@/shared/ui';
 import { formatDate } from '@/shared/lib/format';
+import { FEATURE_LABELS } from '@/shared/lib/constants';
 import { SSL_TONE, VERDICT_TONE } from './columns';
 import { recordShape } from './propTypes';
-
-const FEATURE_LABELS = {
-  longUrl: 'URL longer than 75 characters',
-  noHttps: 'No HTTPS',
-  ipHost: 'IP address instead of domain',
-  atSymbol: '"@" symbol in URL',
-  manyHyphensOrSubdomains: 'Many hyphens or subdomains',
-  suspiciousTld: 'Suspicious TLD',
-  keywords: 'Sensitive keywords',
-  typosquatting: 'Looks like a known brand',
-};
 
 /** Side panel with the full record and the triggered ML features. */
 export function DetailsDrawer({ record, onClose }) {

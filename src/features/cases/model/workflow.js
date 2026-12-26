@@ -13,6 +13,10 @@ export const getNextStatuses = (status) => STATUS_TRANSITIONS[status] ?? [];
 
 export const canTransition = (from, to) => getNextStatuses(from).includes(to);
 
+/** Closing a case is a separate permission (Manager and Administrator only). */
+export const isClosingStatus = (status) =>
+  status === CASE_STATUS.CONFIRMED_FRAUD || status === CASE_STATUS.FALSE_POSITIVE;
+
 export const isOpenStatus = (status) =>
   status === CASE_STATUS.NEW || status === CASE_STATUS.IN_REVIEW;
 

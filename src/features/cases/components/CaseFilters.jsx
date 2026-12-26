@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { SelectField, TextField } from '@/shared/ui';
 import { CASE_STATUS_LABELS } from '@/shared/lib/constants';
+import { analystShape } from './propTypes';
 
 const STATUS_OPTIONS = [
   { value: 'all', label: 'All statuses' },
@@ -13,9 +14,20 @@ const RISK_OPTIONS = [
   { value: 'safe', label: 'Safe' },
 ];
 
-export function CaseFilters({ status, risk, searchInput, onSearchInputChange, onFilterChange }) {
+export function CaseFilters({
+  filters,
+  analysts,
+  searchInput,
+  onSearchInputChange,
+  onFilterChange,
+}) {
+  const assigneeOptions = [
+    { value: 'all', label: 'Everyone' },
+    { value: 'none', label: 'Unassigned' },
+    ...analysts.map((a) => ({ value: a.id, label: a.name })),
+  ];
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
+    <div className="grid gap-3 sm:grid-cols-4">
       <TextField
         label="Search URL"
         type="search"
@@ -26,22 +38,32 @@ export function CaseFilters({ status, risk, searchInput, onSearchInputChange, on
       <SelectField
         label="Status"
         options={STATUS_OPTIONS}
-        value={status}
+        value={filters.status}
         onChange={(e) => onFilterChange({ status: e.target.value })}
       />
       <SelectField
         label="Risk level"
         options={RISK_OPTIONS}
-        value={risk}
+        value={filters.risk}
         onChange={(e) => onFilterChange({ risk: e.target.value })}
+      />
+      <SelectField
+        label="Assignee"
+        options={assigneeOptions}
+        value={filters.assignee}
+        onChange={(e) => onFilterChange({ assignee: e.target.value })}
       />
     </div>
   );
 }
 
 CaseFilters.propTypes = {
-  status: PropTypes.string.isRequired,
-  risk: PropTypes.string.isRequired,
+  filters: PropTypes.shape({
+    status: PropTypes.string.isRequired,
+    risk: PropTypes.string.isRequired,
+    assignee: PropTypes.string.isRequired,
+  }).isRequired,
+  analysts: PropTypes.arrayOf(analystShape).isRequired,
   searchInput: PropTypes.string.isRequired,
   onSearchInputChange: PropTypes.func.isRequired,
   onFilterChange: PropTypes.func.isRequired,

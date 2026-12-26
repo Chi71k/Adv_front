@@ -1,15 +1,15 @@
 import { useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchAnalysts, fetchCases, filtersChanged } from '../model/casesSlice';
+import { fetchAnalysts, fetchCases } from '../model/casesSlice';
 import {
+  selectAnalysts,
   selectAnalystsById,
-  selectCaseFilters,
   selectCasesListState,
   selectFilteredCases,
 } from '../model/selectors';
 
-/** List data + filters for the cases queue. Loads cases and analysts once. */
-export function useCasesList() {
+/** Case queue data for the given filters. Loads cases and analysts once. */
+export function useCasesList(filters) {
   const dispatch = useDispatch();
   const { status, error } = useSelector(selectCasesListState);
 
@@ -19,12 +19,11 @@ export function useCasesList() {
   }, [dispatch]);
 
   return {
-    cases: useSelector(selectFilteredCases),
+    cases: useSelector((state) => selectFilteredCases(state, filters)),
+    analysts: useSelector(selectAnalysts),
     analystsById: useSelector(selectAnalystsById),
-    filters: useSelector(selectCaseFilters),
     status,
     error,
     retry: useCallback(() => dispatch(fetchCases()), [dispatch]),
-    setFilters: useCallback((changes) => dispatch(filtersChanged(changes)), [dispatch]),
   };
 }

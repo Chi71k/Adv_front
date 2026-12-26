@@ -1,7 +1,7 @@
 // Facade hook: containers use this instead of touching dispatch/selectors directly.
 import { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { login, logout } from '../model/authSlice';
+import { login } from '../model/authSlice';
 import {
   selectAuthError,
   selectAuthStatus,
@@ -18,6 +18,5 @@ export function useAuth() {
     error: useSelector(selectAuthError),
     // unwrap() turns the thunk result into a normal promise (throws on rejection)
     login: useCallback((credentials) => dispatch(login(credentials)).unwrap(), [dispatch]),
-    logout: useCallback(() => dispatch(logout()), [dispatch]),
   };
 }

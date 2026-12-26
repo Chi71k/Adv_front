@@ -8,3 +8,4 @@ export { Badge } from './Badge';
 export { Modal } from './Modal';
 export { TextField } from './TextField';
 export { SelectField } from './SelectField';
+export { TabNav } from './TabNav';

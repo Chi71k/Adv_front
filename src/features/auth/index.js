@@ -2,8 +2,14 @@
 import { lazy } from 'react';
 
 // Only what other modules actually use is exported; everything else stays private.
-export { default as authReducer } from './model/authSlice';
-export { selectIsAuthenticated } from './model/selectors';
+export { default as authReducer, loggedOut, logout, refreshSession } from './model/authSlice';
+export {
+  selectCan,
+  selectCurrentRole,
+  selectCurrentUser,
+  selectIsAuthenticated,
+} from './model/selectors';
+export { useCan } from './hooks/useCan';
 export { createAuthApi } from './api/authApi';
 export { UserMenuContainer as UserMenu } from './containers/UserMenuContainer';
 
