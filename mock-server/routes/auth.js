@@ -1,8 +1,9 @@
 // Mock authentication: checks email/password against the "users" collection
 // and returns a fake token. NOT secure - only for the assignment demo.
 import { Router } from 'express';
+import { requireAuth } from '../permissions.js';
 
-const publicUser = ({ password: _password, ...user }) => user;
+export const publicUser = ({ password: _password, ...user }) => user;
 
 export function authRouter(db) {
   const router = Router();
@@ -16,8 +17,12 @@ export function authRouter(db) {
     return res.json({ token: `mock-token-${user.id}`, user: publicUser(user) });
   });
 
-  router.get('/users', (_req, res) => {
-    res.json(db.collection('users').map(publicUser));
+  // Who am I? The client asks on start, so a changed role is picked up after a page reload.
+  router.get('/me', requireAuth, (req, res) => res.json(publicUser(req.user)));
+
+  // Names for "assignee" and comment authors; every signed-in user may see them.
+  router.get('/users', requireAuth, (_req, res) => {
+    res.json(db.collection('users').map(({ id, name, role }) => ({ id, name, role })));
   });
 
   return router;

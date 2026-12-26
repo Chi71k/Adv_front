@@ -40,6 +40,14 @@ const users = [
     role: 'analyst',
     createdAt: '2026-10-10T09:00:00.000Z',
   },
+  {
+    id: 'u4',
+    email: 'manager@fraudshield.kz',
+    password: 'manager123',
+    name: 'Madina Manager',
+    role: 'manager',
+    createdAt: '2026-08-20T09:00:00.000Z',
+  },
 ];
 
 // Invented domains only (no real phishing sites).
